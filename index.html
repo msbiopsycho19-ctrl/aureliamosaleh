@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURELIA BIOCENTER — نظام البابل شيت والتصحيح | د. محمد صالح مبروك</title>
+  <style>
+    :root {
+      --navy: #0f172a;
+      --slate: #1e293b;
+      --emerald: #059669;
+      --emerald-d: #047857;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --danger: #dc2626;
+      --amber: #d97706;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+    .app-header {
+      background: linear-gradient(135deg, var(--navy), #064e3b);
+      color: #fff;
+      padding: 12px 14px;
+      text-align: center;
+    }
+    .app-header h1 { margin: 0; font-size: 18px; letter-spacing: .3px; }
+    .app-header p { margin: 4px 0 0; font-size: 12px; opacity: .9; }
+
+    .exam-bar {
+      background: #e2e8f0;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+    }
+    .exam-bar select {
+      width: auto;
+      min-width: 210px;
+      font-weight: 700;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px;
+      background: #f8fafc;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--emerald);
+      color: #fff;
+      border-color: var(--emerald-d);
+    }
+
+    .container { max-width: 980px; margin: 0 auto; padding: 4px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+      overflow-x: auto;
+    }
+    .card h2 { margin: 0 0 10px; font-size: 15px; color: var(--navy); }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    input[type="text"], input[type="number"], select, textarea {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 13px;
+      font-family: inherit;
+      background: #fff;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 20px;
+    }
+    .check-row input { width: auto; transform: scale(1.15); }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .btn {
+      border: 0;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      background: var(--navy);
+    }
+    .btn.green { background: var(--emerald); }
+    .btn.amber { background: var(--amber); }
+    .btn.red { background: var(--danger); }
+    .btn.sm { padding: 5px 10px; font-size: 12px; }
+
+
+    /* Side Column (Student Info + Shading Tips next to Roll Box) */
+    .meta-side-col {
+      flex: 1;
+      min-width: 240px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    /* Shading Tips Box */
+    .shading-tips-box {
+      border: 1.5px solid #0f172a;
+      border-radius: 6px;
+      padding: 5px 8px;
+      background: #f8fafc;
+      font-size: 10.5px;
+      color: #0f172a;
+    }
+    .shading-tips-title {
+      font-weight: 700;
+      margin-bottom: 2px;
+      color: #064e3b;
+      font-size: 10.5px;
+    }
+    .shading-tips-list {
+      margin: 0;
+      padding-right: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .shading-tips-list li {
+      line-height: 1.35;
+    }
+    body.hide-tips-print .shading-tips-box {
+      display: none !important;
+    }
+
+    /* Sheet Preview (EvalBee Style) */
+    .sheet-wrap { overflow-x: auto; padding: 0; }
+    .sheet {
+      background: #fff;
+      border: 2px solid #0f172a;
+      width: 100%;
+      max-width: 794px;
+      min-height: 1020px;
+      margin: 0 auto;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      --fid-size: 18px;
+    }
+    .sheet-top {
+      display: flex;
+      flex-direction: column;
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 5px;
+      margin-bottom: 6px;
+      gap: 3px;
+    }
+    .sheet-header-center {
+      text-align: center;
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .sheet-sub-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      gap: 8px;
+    }
+    .sheet-exam-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e293b;
+      text-align: right;
+    }
+
+    .sheet-brand strong { font-size: 16px; color: #0f172a; }
+    .sheet-brand div { font-size: 12px; color: #334155; }
+    .sheet-badge {
+      background: #0f172a;
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .sheet-meta-grid {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .sheet-student {
+      flex: 1;
+      min-width: 240px;
+      border: 1.5px solid #0f172a;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      gap: 8px;
+    }
+
+    /* Roll / Student Code Grid */
+    .roll-box {
+      border: 1.5px solid #0f172a;
+      border-radius: 6px;
+      padding: 6px 8px;
+      background: #fff;
+      direction: ltr;
+      text-align: center;
+    }
+    .roll-title {
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #0f172a;
+      direction: rtl;
+    }
+    .roll-table {
+      border-collapse: collapse;
+      margin: 0 auto;
+    }
+    .roll-table th {
+      width: 22px;
+      height: 20px;
+      border: 1.2px solid #0f172a;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 11px;
+      padding: 0;
+    }
+    .roll-table td {
+      border: 0;
+      padding: 1px 2px;
+      text-align: center;
+    }
+    .roll-b {
+      width: 15px;
+      height: 15px;
+      border: 1.2px solid #0f172a;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* Proportional Corner Fiducial Markers */
+    .fiducial-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 2px 0 4px;
+    }
+    .fid {
+      width: var(--fid-size, 18px);
+      height: var(--fid-size, 18px);
+      background: #000;
+      border: 2px solid #000;
+      display: inline-block;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .fid::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border: 1px dashed rgba(15, 23, 42, 0.35);
+      pointer-events: none;
+    }
+
+    .omr-area {
+      flex: 1;
+      display: grid;
+      gap: 14px;
+      align-content: stretch;
+      padding: 6px 4px;
+    }
+    .omr-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 6px 8px;
+    }
+    .omr-hdr {
+      display: flex;
+      align-items: center;
+      gap: var(--opt-gap, 8px);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 0;
+      border-bottom: 1px dashed #cbd5e1;
+      margin-bottom: 2px;
+    }
+    .omr-q-num { width: 24px; text-align: center; font-weight: 700; font-size: 12px; flex-shrink: 0; }
+    .omr-row {
+      display: flex;
+      align-items: center;
+      gap: var(--opt-gap, 8px);
+      padding: var(--row-pad, 4px) 0;
+    }
+    .bubble {
+      width: var(--b-size, 22px);
+      height: var(--b-size, 22px);
+      border: 1.8px solid #0f172a;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #0f172a;
+      flex-shrink: 0;
+    }
+    .bubble.filled {
+      background: #0f172a !important;
+      color: #fff !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .sheet-footer {
+      border-top: 1.5px solid #0f172a;
+      padding-top: 6px;
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #334155;
+      font-weight: 700;
+    }
+
+    /* Key Grid */
+    .key-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 6px;
+      max-height: 440px;
+      overflow-y: auto;
+      padding: 4px;
+    }
+    .key-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 8px;
+      background: #f8fafc;
+      gap: 6px;
+    }
+    .key-opts { display: flex; gap: 4px; }
+    .kbtn {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      border: 1px solid #64748b;
+      background: #fff;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .kbtn.sel { background: var(--emerald); color: #fff; border-color: var(--emerald-d); }
+
+    /* Camera Scanner */
+    .scanner-box {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      background: #0f172a;
+      color: #fff;
+      margin-top: 10px;
+    }
+    .scanner-viewport {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+      aspect-ratio: 3 / 4;
+      background: #000;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid var(--emerald);
+    }
+    .scanner-viewport video,
+    .scanner-viewport img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .scan-guides {
+      position: absolute;
+      inset: 5%;
+      pointer-events: none;
+    }
+    .scan-corner {
+      position: absolute;
+      width: var(--scan-fid, 28px);
+      height: var(--scan-fid, 28px);
+      border: 3px solid #34d399;
+      background: rgba(16, 185, 129, 0.16);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.65);
+    }
+    .scan-corner.tl { top: 0; right: 0; }
+    .scan-corner.tr { top: 0; left: 0; }
+    .scan-corner.bl { bottom: 0; right: 0; }
+    .scan-corner.br { bottom: 0; left: 0; }
+    .scanner-status {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #a7f3d0;
+      text-align: center;
+    }
+    .live-banner {
+      display: none;
+      background: #ecfdf5;
+      border: 1.5px solid #059669;
+      color: #065f46;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* Summary Cards */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .stat {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+      text-align: center;
+    }
+    .stat strong { display: block; font-size: 20px; color: var(--navy); }
+    .stat span { font-size: 11px; color: var(--muted); font-weight: 700; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { border: 1px solid var(--border); padding: 6px 8px; text-align: center; }
+    th { background: var(--navy); color: #fff; }
+
+    .alert-box {
+      display: none;
+      background: #fef3c7;
+      border: 1px solid #d97706;
+      color: #92400e;
+      padding: 10px;
+      border-radius: 8px;
+      margin: 8px 0;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 2mm; }
+      body { background: #fff !important; }
+      .app-header, .exam-bar, .tabs, .no-print { display: none !important; }
+      .container { max-width: 100%; padding: 0; margin: 0; }
+      .panel { display: none !important; }
+      #panel-sheet { display: block !important; }
+      #panel-sheet .card { border: 0; padding: 0; margin: 0; overflow: visible; }
+      .sheet {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 292mm !important;
+        border: 2px solid #000 !important;
+        margin: 0 !important;
+        padding: 3mm !important;
+        page-break-inside: avoid;
+      }
+      .bubble.filled {
+        background: #000 !important;
+        color: #fff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .fid {
+        background: #000 !important;
+        border-color: #000 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .fid::after { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <h1>AURELIA BIOCENTER — نظام البابل شيت والتصحيح الآلي</h1>
+    <p>إشراف: د. محمد صالح مبروك | سحب المفتاح بالكاميرا • تصحيح مباشر • تكبير نسبي للأركان الأربعة</p>
+  </header>
+
+  <div class="exam-bar no-print">
+    <span style="font-size:13px;font-weight:700;color:#0f172a">الامتحان الحالي:</span>
+    <select id="examSelect" onchange="switchExam()"></select>
+    <button class="btn green sm" onclick="createNewExam()">➕ امتحان جديد</button>
+    <button class="btn red sm" onclick="deleteCurrentExam()">🗑️ حذف الامتحان</button>
+  </div>
+
+  <nav class="tabs no-print">
+    <button class="tab-btn active" onclick="switchTab('sheet', this)">1) الورقة والطباعة (PDF)</button>
+    <button class="tab-btn" onclick="switchTab('key', this)">2) مفتاح الإجابة والدرجات</button>
+    <button class="tab-btn" onclick="switchTab('grade', this)">3) التصحيح المباشر والنتائج</button>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: SHEET & PRINT -->
+    <section id="panel-sheet" class="panel active">
+      <div class="card no-print">
+        <h2>إعدادات الامتحان وفرد الورقة (A4)</h2>
+        <div class="controls">
+          <div>
+            <label>الهيدر (أعلى الورقة)</label>
+            <input id="headerTitle" type="text" oninput="updateExamMeta()" />
+          </div>
+          <div>
+            <label>اسم الامتحان</label>
+            <input id="examTitle" type="text" oninput="updateExamMeta()" />
+          </div>
+          <div>
+            <label>الفوتر (أسفل الورقة)</label>
+            <input id="footerText" type="text" oninput="updateExamMeta()" />
+          </div>
+          <div>
+            <label>النموذج</label>
+            <input id="examModel" type="text" oninput="updateExamMeta()" />
+          </div>
+          <div>
+            <label>لغة الاختيارات</label>
+            <select id="optLang" onchange="updateExamMeta()">
+              <option value="ar">عربي (أ . ب . ج . د)</option>
+              <option value="en">إنجليزي (A . B . C . D)</option>
+            </select>
+          </div>
+          <div>
+            <label>عدد الأسئلة</label>
+            <select id="qCount" onchange="onCountChange()">
+              <option value="20">20 سؤال</option>
+              <option value="30">30 سؤال</option>
+              <option value="40">40 سؤال</option>
+              <option value="60">60 سؤال</option>
+            </select>
+          </div>
+          <div>
+            <label>درجة السؤال (افتراضياً)</label>
+            <input id="defaultPoints" type="number" min="0.25" step="0.25" value="1" onchange="updateExamMeta()" />
+          </div>
+          <div>
+            <label>خانات رقم الكود (الجلوس)</label>
+            <select id="rollDigits" onchange="updateExamMeta()">
+              <option value="4">4 خانات</option>
+              <option value="5">5 خانات</option>
+              <option value="6">6 خانات</option>
+            </select>
+          </div>
+          <div>
+            <label>عدد الأعمدة</label>
+            <select id="colCount" onchange="renderSheet()">
+              <option value="2">عمودان</option>
+              <option value="3">3 أعمدة</option>
+            </select>
+          </div>
+          <div>
+            <label>حجم الدائرة: <span id="bSizeVal">22</span>px</label>
+            <input id="bSize" type="range" min="16" max="28" value="22" oninput="renderSheet()" style="width:100%" />
+          </div>
+          <div>
+            <label>المسافة بين الأسئلة: <span id="rPadVal">5</span>px</label>
+            <input id="rPad" type="range" min="2" max="14" value="5" oninput="renderSheet()" style="width:100%" />
+          </div>
+          <div>
+            <label>تكبير العلامات السوداء (الأركان): <span id="fidScaleVal">100</span>%</label>
+            <input id="fidScale" type="range" min="75" max="190" step="5" value="100" oninput="renderSheet()" style="width:100%" />
+          </div>
+          <div class="check-row">
+            <input id="showRollGrid" type="checkbox" checked onchange="updateExamMeta()" />
+            <label for="showRollGrid" style="margin:0;cursor:pointer">إظهار تظليل رقم الكود</label>
+          </div>
+          <div class="check-row">
+            <input id="showTips" type="checkbox" checked onchange="updateExamMeta()" />
+            <label for="showTips" style="margin:0;cursor:pointer">إظهار نصائح التظليل</label>
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label>نصائح التظليل (كل سطر نصيحة — يمكنك تعديلها أو حذفها)</label>
+            <textarea id="shadingTipsText" rows="3" oninput="updateExamMeta()" placeholder="اكتب نصائح التظليل هنا..."></textarea>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn green" onclick="printSheet(false)">🖨️ طباعة / حفظ ورقة طالب PDF</button>
+          <button class="btn amber" onclick="printSheet(true)">🔑 طباعة مفتاح الإجابة محلول PDF</button>
+        </div>
+      </div>
+
+      <div class="card sheet-wrap">
+        <div id="omrSheet" class="sheet">
+          <div class="fiducial-row"><span class="fid"></span><span class="fid"></span></div>
+          <div class="sheet-top">
+            <div id="sheetHeaderTitle" class="sheet-header-center">AURELIA BIOCENTER — د. محمد صالح مبروك</div>
+            <div class="sheet-sub-row">
+              <div id="sheetExamTitle" class="sheet-exam-title">امتحان الدعامة والحركة</div>
+              <div id="sheetBadge" class="sheet-badge">نموذج A</div>
+            </div>
+          </div>
+
+          <div class="sheet-meta-grid">
+            <div class="meta-side-col">
+              <div class="sheet-student">
+                <div>الاسم: ________________________________________</div>
+                <div>الكود (كتابة): _____________ &nbsp;&nbsp; المجموعة: _________</div>
+                <div>التاريخ: ____ / ____ / 2026 &nbsp;&nbsp; الدرجة الكلية: <span id="sheetTotalScore">30</span></div>
+              </div>
+              <div id="shadingTipsBox" class="shading-tips-box">
+                <div class="shading-tips-title">تعليمات ونصائح التظليل:</div>
+                <ul id="shadingTipsList" class="shading-tips-list"></ul>
+              </div>
+            </div>
+            <div id="rollBox" class="roll-box">
+              <div class="roll-title">رقم الكود (رقم الجلوس)</div>
+              <table class="roll-table" id="rollTable"></table>
+            </div>
+          </div>
+
+          <div id="omrArea" class="omr-area"></div>
+          <div class="sheet-footer" style="justify-content:center;text-align:center;">
+            <span id="sheetFooterText">سنتر أحياء أوريليا — د. محمد صالح مبروك | ت: 01007006479</span>
+          </div>
+          <div class="fiducial-row"><span class="fid"></span><span class="fid"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ANSWER KEY -->
+    <section id="panel-key" class="panel">
+      <div class="card">
+        <h2>إدخال مفتاح الإجابة والدرجات + سحب المفتاح بالكاميرا</h2>
+        <p style="font-size:12px;color:#475569;margin-top:0">يمكنك سحب مفتاح الإجابة من ورقة مظللة عبر الكاميرا أو رفع صورة، أو الاختيار اليدوي / اللصق السريع (<code>أبجد...</code> أو <code>ABCD...</code>).</p>
+        <div class="controls">
+          <div>
+            <label>إدخال سريع بالحروف</label>
+            <input id="quickKeyInput" type="text" placeholder="مثال: ابجدابجد أو ABCDACBD..." />
+          </div>
+          <div>
+            <label>تطبيق درجة موحدة على الكل</label>
+            <div style="display:flex;gap:6px">
+              <input id="bulkPoints" type="number" min="0.25" step="0.25" value="1" />
+              <button class="btn sm" onclick="applyBulkPoints()">تطبيق</button>
+            </div>
+          </div>
+          <div>
+            <label>حساسية التظليل (العتبة): <span id="threshVal">58</span>%</label>
+            <input id="scanThreshold" type="range" min="35" max="85" value="58" oninput="document.getElementById('threshVal').textContent=this.value" style="width:100%" />
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn green" onclick="startCamera('key')">📷 تشغيل الكاميرا لسحب المفتاح</button>
+          <button class="btn" onclick="document.getElementById('keyImgInput').click()">🖼️ رفع صورة مفتاح</button>
+          <input id="keyImgInput" type="file" accept="image/*" style="display:none" onchange="handleImageUpload(event, 'key')" />
+          <button class="btn green" onclick="applyQuickKey()">تطبيق المفتاح السريع</button>
+          <button class="btn amber" onclick="exportKeyJSON()">تنزيل المفتاح JSON</button>
+          <button class="btn red" onclick="clearKey()">مسح المفتاح</button>
+        </div>
+
+        <div id="keyScannerBox" class="scanner-box" style="display:none">
+          <div class="scanner-viewport" style="--scan-fid:28px">
+            <video id="keyVideo" autoplay playsinline muted></video>
+            <img id="keyPreviewImg" style="display:none" alt="معاينة المفتاح" />
+            <div class="scan-guides">
+              <span class="scan-corner tl"></span>
+              <span class="scan-corner tr"></span>
+              <span class="scan-corner bl"></span>
+              <span class="scan-corner br"></span>
+            </div>
+          </div>
+          <div class="btn-row" style="justify-content:center">
+            <button class="btn green" onclick="captureAndScan('key')">⚡ التقاط وسحب المفتاح الآن</button>
+            <button class="btn red" onclick="stopCamera()">إيقاف الكاميرا</button>
+          </div>
+          <div id="keyScanStatus" class="scanner-status">وجّه الكاميرا داخل المربعات الخضراء الأربعة ثم اضغط التقاط.</div>
+        </div>
+
+        <hr style="border:0;border-top:1px solid #cbd5e1;margin:12px 0" />
+        <div id="keyGrid" class="key-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: GRADE & RESULTS -->
+    <section id="panel-grade" class="panel">
+      <div class="card">
+        <h2>التصحيح المباشر بالسكانر (تسجيل في الشيت + رصد يدوي على الورقة)</h2>
+        <div class="btn-row" style="margin-bottom:10px">
+          <button class="btn green" onclick="startCamera('student')">📷 تشغيل السكانر المباشر للطلاب</button>
+          <button class="btn" onclick="document.getElementById('stImgInput').click()">🖼️ رفع صورة ورقة طالب</button>
+          <input id="stImgInput" type="file" accept="image/*" style="display:none" onchange="handleImageUpload(event, 'student')" />
+          <label class="check-row" style="margin:0">
+            <input id="autoSaveScan" type="checkbox" checked />
+            <span>حفظ تلقائي في الشيت بعد المسح</span>
+          </label>
+        </div>
+
+        <div id="liveGradeBanner" class="live-banner"></div>
+
+        <div id="studentScannerBox" class="scanner-box" style="display:none;margin-bottom:12px">
+          <div class="scanner-viewport" style="--scan-fid:28px">
+            <video id="stVideo" autoplay playsinline muted></video>
+            <img id="stPreviewImg" style="display:none" alt="معاينة ورقة الطالب" />
+            <div class="scan-guides">
+              <span class="scan-corner tl"></span>
+              <span class="scan-corner tr"></span>
+              <span class="scan-corner bl"></span>
+              <span class="scan-corner br"></span>
+            </div>
+          </div>
+          <div class="btn-row" style="justify-content:center">
+            <button class="btn green" onclick="captureAndScan('student')">⚡ تصحيح الورقة الآن</button>
+            <button class="btn red" onclick="stopCamera()">إيقاف الكاميرا</button>
+          </div>
+          <div id="stScanStatus" class="scanner-status">اضبط الأركان السوداء الأربعة داخل الإطار ثم التقط.</div>
+        </div>
+
+        <div id="missingCodeAlert" class="alert-box">⚠️ بيانات غير مكتملة: رقم القيد / الكود مفقود. أدخل الكود ثم اضغط حفظ.</div>
+        <div class="controls">
+          <div>
+            <label>اسم الطالب</label>
+            <input id="stName" type="text" placeholder="مثال: أحمد علي" />
+          </div>
+          <div>
+            <label>رقم القيد / الكود</label>
+            <input id="stCode" type="text" placeholder="مثال: 1045" />
+          </div>
+          <div>
+            <label>إجابات الطالب (أ/ب/ج/د أو A/B/C/D)</label>
+            <input id="stAns" type="text" placeholder="اكتب الإجابات أو اسحبها بالكاميرا..." oninput="previewGrade()" />
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong id="stScore">0/30</strong><span>الدرجة</span></div>
+          <div class="stat"><strong id="stCorrect" style="color:#059669">0</strong><span>صحيحة</span></div>
+          <div class="stat"><strong id="stWrong" style="color:#dc2626">0</strong><span>خاطئة</span></div>
+          <div class="stat"><strong id="stBlank" style="color:#d97706">0</strong><span>بدون إجابة</span></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn green" onclick="saveStudent()">💾 حفظ نتيجة الطالب في الشيت</button>
+          <button class="btn amber" onclick="exportCSV()">📊 تصدير النتائج Excel/CSV</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>سجل النتائج (<span id="resCount">0</span>)</h2>
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr><th>الكود</th><th>الاسم</th><th>الدرجة</th><th>صح</th><th>خطأ</th><th>متروك</th></tr>
+            </thead>
+            <tbody id="resBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="omrCanvas" style="display:none"></canvas>
+
+  <script>
+    const OPTS_EN = ['A', 'B', 'C', 'D'];
+    const OPTS_AR = ['أ', 'ب', 'ج', 'د'];
+    const AR_MAP = {
+      'ا':'A','أ':'A','إ':'A','آ':'A','a':'A','A':'A',
+      'ب':'B','b':'B','B':'B',
+      'ج':'C','c':'C','C':'C',
+      'د':'D','d':'D','D':'D'
+    };
+
+    let activeStream = null;
+    let activeScanMode = 'key';
+
+    function makeExamObj(id, title, model, qCount, lang, defaultPts, rollDigits, showRoll) {
+      return {
+        id, title, model, qCount,
+        optLang: lang || 'ar',
+        defaultPoints: defaultPts || 1,
+        rollDigits: rollDigits || 4,
+        showRoll: showRoll !== false,
+        headerTitle: 'AURELIA BIOCENTER — د. محمد صالح مبروك',
+        footerText: 'سنتر أحياء أوريليا — د. محمد صالح مبروك | ت: 01007006479',
+        fidScale: 100,
+        showTips: true,
+        shadingTips: ['ظلل الدائرة بالكامل بقلم أزرق أو أسود داكن ولا تخرج عن حدودها.', 'لا تضع علامة صح أو خطأ أو نقطة داخل الدائرة.', 'عند تغيير الإجابة امسح التظليل السابق تماماً بممحاة نظيفة.', 'ظلل إجابة واحدة فقط لكل سؤال لتجنب إلغاء السؤال.'],
+        key: Array(qCount).fill('').map((_, i) => OPTS_EN[i % 4]),
+        points: Array(qCount).fill(defaultPts || 1),
+        results: []
+      };
+    }
+
+    let appData = {
+      activeId: 'exam_1',
+      exams: [
+        makeExamObj('exam_1', 'امتحان الدعامة والحركة', 'نموذج A', 30, 'ar', 1, 4, true)
+      ]
+    };
+
+    try {
+      const saved = localStorage.getItem('aurelia_omr_v4');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && Array.isArray(parsed.exams) && parsed.exams.length) {
+          appData = parsed;
+        }
+      }
+    } catch (e) {}
+
+    function saveData() {
+      try { localStorage.setItem('aurelia_omr_v4', JSON.stringify(appData)); } catch (e) {}
+    }
+
+    function getExam() {
+      let ex = appData.exams.find(e => e.id === appData.activeId);
+      if (!ex) {
+        ex = appData.exams[0];
+        appData.activeId = ex.id;
+      }
+      return ex;
+    }
+
+    function getLabels(ex) {
+      return ex.optLang === 'ar' ? OPTS_AR : OPTS_EN;
+    }
+
+    function totalPossible(ex) {
+      let sum = 0;
+      for (let i = 0; i < ex.qCount; i++) {
+        sum += parseFloat(ex.points[i]) || ex.defaultPoints || 1;
+      }
+      return Math.round(sum * 100) / 100;
+    }
+
+    function renderExamBar() {
+      const sel = document.getElementById('examSelect');
+      sel.innerHTML = appData.exams.map(e =>
+        `<option value="${e.id}"${e.id === appData.activeId ? ' selected' : ''}>${e.title} (${e.qCount} سؤال)</option>`
+      ).join('');
+    }
+
+    function syncInputsFromExam() {
+      const ex = getExam();
+      document.getElementById('headerTitle').value = ex.headerTitle || 'AURELIA BIOCENTER — د. محمد صالح مبروك';
+      document.getElementById('examTitle').value = ex.title;
+      document.getElementById('footerText').value = ex.footerText || 'سنتر أحياء أوريليا — د. محمد صالح مبروك | ت: 01007006479';
+      document.getElementById('examModel').value = ex.model;
+      document.getElementById('optLang').value = ex.optLang || 'ar';
+      document.getElementById('qCount').value = String(ex.qCount);
+      document.getElementById('defaultPoints').value = ex.defaultPoints || 1;
+      document.getElementById('bulkPoints').value = ex.defaultPoints || 1;
+      document.getElementById('rollDigits').value = String(ex.rollDigits || 4);
+      document.getElementById('showRollGrid').checked = ex.showRoll !== false;
+      document.getElementById('fidScale').value = String(ex.fidScale || 100);
+      if (!Array.isArray(ex.shadingTips)) ex.shadingTips = ['ظلل الدائرة بالكامل بقلم أزرق أو أسود داكن ولا تخرج عن حدودها.', 'لا تضع علامة صح أو خطأ أو نقطة داخل الدائرة.', 'عند تغيير الإجابة امسح التظليل السابق تماماً بممحاة نظيفة.', 'ظلل إجابة واحدة فقط لكل سؤال لتجنب إلغاء السؤال.'];
+      document.getElementById('showTips').checked = ex.showTips !== false;
+      document.getElementById('shadingTipsText').value = ex.shadingTips.join('\n');
+    }
+
+    function switchExam() {
+      stopCamera();
+      appData.activeId = document.getElementById('examSelect').value;
+      saveData();
+      syncInputsFromExam();
+      renderAll();
+    }
+
+    function createNewExam() {
+      const title = prompt('اكتب اسم الامتحان الجديد:', 'امتحان جديد ' + (appData.exams.length + 1));
+      if (!title) return;
+      const newEx = makeExamObj('exam_' + Date.now(), title.trim(), 'نموذج A', 30, 'ar', 1, 4, true);
+      appData.exams.push(newEx);
+      appData.activeId = newEx.id;
+      saveData();
+      syncInputsFromExam();
+      renderAll();
+    }
+
+    function deleteCurrentExam() {
+      if (appData.exams.length <= 1) {
+        alert('يجب أن يبقى امتحان واحد على الأقل.');
+        return;
+      }
+      const ex = getExam();
+      if (!confirm(`هل أنت متأكد من حذف "${ex.title}"؟`)) return;
+      appData.exams = appData.exams.filter(e => e.id !== ex.id);
+      appData.activeId = appData.exams[0].id;
+      saveData();
+      syncInputsFromExam();
+      renderAll();
+    }
+
+    function updateExamMeta() {
+      const ex = getExam();
+      ex.headerTitle = document.getElementById('headerTitle').value;
+      ex.title = document.getElementById('examTitle').value || 'امتحان';
+      ex.footerText = document.getElementById('footerText').value;
+      ex.model = document.getElementById('examModel').value || 'نموذج A';
+      ex.optLang = document.getElementById('optLang').value;
+      ex.defaultPoints = parseFloat(document.getElementById('defaultPoints').value) || 1;
+      ex.rollDigits = parseInt(document.getElementById('rollDigits').value, 10) || 4;
+      ex.showRoll = document.getElementById('showRollGrid').checked;
+      ex.fidScale = parseInt(document.getElementById('fidScale').value, 10) || 100;
+      ex.showTips = document.getElementById('showTips').checked;
+      const rawTips = document.getElementById('shadingTipsText').value
+        .split(/\r?\n/)
+        .map(s => s.trim())
+        .filter(Boolean);
+      ex.shadingTips = rawTips;
+      saveData();
+      renderExamBar();
+      renderAll();
+    }
+
+    function onCountChange() {
+      const ex = getExam();
+      const n = parseInt(document.getElementById('qCount').value, 10) || 30;
+      ex.qCount = n;
+      while (ex.key.length < n) ex.key.push('');
+      while (ex.points.length < n) ex.points.push(ex.defaultPoints || 1);
+      ex.key = ex.key.slice(0, n);
+      ex.points = ex.points.slice(0, n);
+      saveData();
+      renderExamBar();
+      renderAll();
+    }
+
+    function switchTab(name, btn) {
+      stopCamera();
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('panel-' + name).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    function renderRollGrid(ex) {
+      const box = document.getElementById('rollBox');
+      if (!ex.showRoll) {
+        box.style.display = 'none';
+        return;
+      }
+      box.style.display = 'block';
+      const digits = ex.rollDigits || 4;
+      const tbl = document.getElementById('rollTable');
+      let html = '<thead><tr>' + Array(digits).fill('<th>&nbsp;</th>').join('') + '</tr></thead><tbody>';
+      for (let d = 0; d <= 9; d++) {
+        html += '<tr>' + Array(digits).fill(`<td><span class="roll-b">${d}</span></td>`).join('') + '</tr>';
+      }
+      html += '</tbody>';
+      tbl.innerHTML = html;
+    }
+
+    function renderSheet(showKey = false) {
+      const ex = getExam();
+      const labels = getLabels(ex);
+      const n = ex.qCount;
+      const cols = parseInt(document.getElementById('colCount').value, 10) || 2;
+      const bSize = document.getElementById('bSize').value;
+      const rPad = document.getElementById('rPad').value;
+      const fidScale = parseInt(document.getElementById('fidScale').value, 10) || 100;
+      const fidPx = Math.round(18 * (fidScale / 100));
+      const scanFidPx = Math.round(28 * (fidScale / 100));
+
+      ex.fidScale = fidScale;
+      document.getElementById('bSizeVal').textContent = bSize;
+      document.getElementById('rPadVal').textContent = rPad;
+      document.getElementById('fidScaleVal').textContent = fidScale;
+      document.getElementById('sheetHeaderTitle').textContent = ex.headerTitle || 'AURELIA BIOCENTER — د. محمد صالح مبروك';
+      document.getElementById('sheetExamTitle').textContent = ex.title;
+      document.getElementById('sheetFooterText').textContent = ex.footerText || '';
+      document.getElementById('sheetTotalScore').textContent = totalPossible(ex);
+
+      const sheetEl = document.getElementById('omrSheet');
+      sheetEl.style.setProperty('--fid-size', fidPx + 'px');
+      document.querySelectorAll('.scanner-viewport').forEach(v => v.style.setProperty('--scan-fid', scanFidPx + 'px'));
+
+      const badge = document.getElementById('sheetBadge');
+      badge.textContent = showKey ? 'نموذج الإجابة - مفتاح التصحيح' : ex.model;
+
+      renderRollGrid(ex);
+      const tipsBox = document.getElementById('shadingTipsBox');
+      const tipsList = document.getElementById('shadingTipsList');
+      const tipsArr = Array.isArray(ex.shadingTips) ? ex.shadingTips : [];
+      const showTips = ex.showTips !== false && tipsArr.length > 0;
+      tipsBox.style.display = showTips ? 'block' : 'none';
+      document.body.classList.toggle('hide-tips-print', !showTips);
+      tipsList.innerHTML = tipsArr.map(t => `<li>${t}</li>`).join('');
+
+      const area = document.getElementById('omrArea');
+      area.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+      area.style.setProperty('--b-size', bSize + 'px');
+      area.style.setProperty('--row-pad', rPad + 'px');
+      area.innerHTML = '';
+
+      const perCol = Math.ceil(n / cols);
+      for (let c = 0; c < cols; c++) {
+        const start = c * perCol + 1;
+        const end = Math.min((c + 1) * perCol, n);
+        if (start > n) break;
+        const colDiv = document.createElement('div');
+        colDiv.className = 'omr-col';
+        for (let i = start; i <= end; i++) {
+          if ((i - start) % 5 === 0) {
+            const hdr = document.createElement('div');
+            hdr.className = 'omr-hdr';
+            hdr.innerHTML = `<span class="omr-q-num">#</span>` + labels.map(l => `<span style="width:${bSize}px;text-align:center">${l}</span>`).join('');
+            colDiv.appendChild(hdr);
+          }
+          const row = document.createElement('div');
+          row.className = 'omr-row';
+          const ans = ex.key[i - 1] || '';
+          row.innerHTML = `<span class="omr-q-num">${i}</span>` + OPTS_EN.map((o, idx) => {
+            const filled = showKey && ans === o ? ' filled' : '';
+            return `<span class="bubble${filled}">${labels[idx]}</span>`;
+          }).join('');
+          colDiv.appendChild(row);
+        }
+        area.appendChild(colDiv);
+      }
+    }
+
+    function printSheet(showKey) {
+      renderSheet(showKey);
+      window.print();
+      setTimeout(() => renderSheet(false), 300);
+    }
+
+    function renderKeyGrid() {
+      const ex = getExam();
+      const labels = getLabels(ex);
+      const grid = document.getElementById('keyGrid');
+      grid.innerHTML = '';
+      for (let i = 0; i < ex.qCount; i++) {
+        const item = document.createElement('div');
+        item.className = 'key-item';
+        const cur = ex.key[i] || '';
+        const pt = ex.points[i] !== undefined ? ex.points[i] : ex.defaultPoints;
+        const btns = OPTS_EN.map((o, idx) =>
+          `<button class="kbtn${cur === o ? ' sel' : ''}" onclick="setKey(${i},'${o}')">${labels[idx]}</button>`
+        ).join('');
+        item.innerHTML = `<strong>س${i + 1}</strong><div class="key-opts">${btns}</div><input type="number" min="0.25" step="0.25" value="${pt}" title="درجة السؤال" onchange="setQPoint(${i}, this.value)" style="width:48px;padding:3px;font-size:11px;text-align:center" />`;
+        grid.appendChild(item);
+      }
+    }
+
+    function setKey(idx, val) {
+      const ex = getExam();
+      ex.key[idx] = val;
+      saveData();
+      renderKeyGrid();
+      previewGrade();
+    }
+
+    function setQPoint(idx, val) {
+      const ex = getExam();
+      ex.points[idx] = parseFloat(val) || ex.defaultPoints || 1;
+      saveData();
+      renderSheet(false);
+      previewGrade();
+    }
+
+    function applyBulkPoints() {
+      const ex = getExam();
+      const val = parseFloat(document.getElementById('bulkPoints').value) || 1;
+      ex.defaultPoints = val;
+      ex.points = Array(ex.qCount).fill(val);
+      document.getElementById('defaultPoints').value = val;
+      saveData();
+      renderAll();
+    }
+
+    function applyQuickKey() {
+      const ex = getExam();
+      const raw = document.getElementById('quickKeyInput').value.trim();
+      const mapped = [];
+      for (const ch of raw) {
+        if (AR_MAP[ch]) mapped.push(AR_MAP[ch]);
+      }
+      if (!mapped.length) return;
+      for (let i = 0; i < Math.min(mapped.length, ex.qCount); i++) ex.key[i] = mapped[i];
+      saveData();
+      renderKeyGrid();
+      previewGrade();
+    }
+
+    function clearKey() {
+      const ex = getExam();
+      ex.key = Array(ex.qCount).fill('');
+      saveData();
+      renderKeyGrid();
+      previewGrade();
+    }
+
+    function exportKeyJSON() {
+      const ex = getExam();
+      const data = JSON.stringify({ exam: ex.title, model: ex.model, lang: ex.optLang, key: ex.key, points: ex.points }, null, 2);
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
+      a.download = 'answer-key.json';
+      a.click();
+    }
+
+    /* Camera & Image OMR Reader */
+    async function startCamera(mode) {
+      activeScanMode = mode;
+      stopCamera();
+      const isKey = mode === 'key';
+      document.getElementById('keyScannerBox').style.display = isKey ? 'block' : 'none';
+      document.getElementById('studentScannerBox').style.display = isKey ? 'none' : 'block';
+      const video = document.getElementById(isKey ? 'keyVideo' : 'stVideo');
+      const img = document.getElementById(isKey ? 'keyPreviewImg' : 'stPreviewImg');
+      const statusEl = document.getElementById(isKey ? 'keyScanStatus' : 'stScanStatus');
+      img.style.display = 'none';
+      video.style.display = 'block';
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        statusEl.textContent = 'الكاميرا غير متاحة في هذا السياق؛ استخدم زر «رفع صورة» أو افتح الصفحة عبر HTTPS.';
+        return;
+      }
+      try {
+        activeStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: 'environment' } },
+          audio: false
+        });
+        video.srcObject = activeStream;
+        statusEl.textContent = 'الكاميرا تعمل — اضبط الأركان السوداء الأربعة ثم اضغط التقاط.';
+      } catch (err) {
+        statusEl.textContent = 'تعذر فتح الكاميرا (تحقق من الصلاحية أو استخدم «رفع صورة»).';
+      }
+    }
+
+    function stopCamera() {
+      if (activeStream) {
+        activeStream.getTracks().forEach(t => t.stop());
+        activeStream = null;
+      }
+    }
+
+    function handleImageUpload(event, mode) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      activeScanMode = mode;
+      const isKey = mode === 'key';
+      document.getElementById('keyScannerBox').style.display = isKey ? 'block' : 'none';
+      document.getElementById('studentScannerBox').style.display = isKey ? 'none' : 'block';
+      const video = document.getElementById(isKey ? 'keyVideo' : 'stVideo');
+      const img = document.getElementById(isKey ? 'keyPreviewImg' : 'stPreviewImg');
+      const reader = new FileReader();
+      reader.onload = () => {
+        video.style.display = 'none';
+        img.src = reader.result;
+        img.style.display = 'block';
+        img.onload = () => analyzeCanvasSource(img, mode);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function captureAndScan(mode) {
+      const isKey = mode === 'key';
+      const video = document.getElementById(isKey ? 'keyVideo' : 'stVideo');
+      const img = document.getElementById(isKey ? 'keyPreviewImg' : 'stPreviewImg');
+      const source = (img.style.display !== 'none' && img.complete) ? img : video;
+      if (!source || (source.tagName === 'VIDEO' && !source.videoWidth)) {
+        alert('لا توجد صورة جاهزة للمسح بعد.');
+        return;
+      }
+      analyzeCanvasSource(source, mode);
+    }
+
+    function analyzeCanvasSource(source, mode) {
+      const ex = getExam();
+      const labels = getLabels(ex);
+      const n = ex.qCount;
+      const cols = parseInt(document.getElementById('colCount').value, 10) || 2;
+      const thresholdPct = parseInt(document.getElementById('scanThreshold').value, 10) || 58;
+      const cutoff = 255 * (1 - thresholdPct / 100);
+
+      const canvas = document.getElementById('omrCanvas');
+      const W = 900, H = 1200;
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(source, 0, 0, W, H);
+
+      // Crop inside the 4 fiducial margins (approx 10% inset, OMR block between 30% and 90% height)
+      const areaX = W * 0.10;
+      const areaW = W * 0.80;
+      const areaY = H * 0.30;
+      const areaH = H * 0.60;
+      const colW = areaW / cols;
+      const perCol = Math.ceil(n / cols);
+
+      const detected = [];
+      for (let i = 0; i < n; i++) {
+        const c = Math.floor(i / perCol);
+        const r = i % perCol;
+        const rowH = areaH / Math.max(perCol, 1);
+        const cy = areaY + (r + 0.5) * rowH;
+        const cxBase = areaX + c * colW + colW * 0.25;
+        const spanW = colW * 0.68;
+
+        let bestIdx = -1;
+        let darkest = 255;
+        for (let o = 0; o < 4; o++) {
+          const cx = cxBase + (o + 0.5) * (spanW / 4);
+          const rad = Math.max(5, Math.min(14, Math.floor(rowH * 0.28)));
+          const data = ctx.getImageData(Math.max(0, cx - rad), Math.max(0, cy - rad), rad * 2, rad * 2).data;
+          let sum = 0, cnt = 0;
+          for (let p = 0; p < data.length; p += 4) {
+            sum += (data[p] + data[p + 1] + data[p + 2]) / 3;
+            cnt++;
+          }
+          const avg = cnt ? sum / cnt : 255;
+          if (avg < darkest) {
+            darkest = avg;
+            bestIdx = o;
+          }
+        }
+        detected.push(darkest < cutoff && bestIdx >= 0 ? OPTS_EN[bestIdx] : '');
+      }
+
+      if (mode === 'key') {
+        ex.key = detected;
+        saveData();
+        renderKeyGrid();
+        renderSheet(false);
+        const filledCount = detected.filter(Boolean).length;
+        document.getElementById('keyScanStatus').textContent = `تم سحب مفتاح الإجابة (${filledCount}/${n} سؤال مظلل) وتحديث النموذج.`;
+        return;
+      }
+
+      // Student grading mode
+      const readableAns = detected.map((o, i) => o ? labels[OPTS_EN.indexOf(o)] : '-').join('');
+      document.getElementById('stAns').value = readableAns;
+      const g = previewGrade();
+      const statusEl = document.getElementById('stScanStatus');
+      statusEl.textContent = `تم التصحيح: ${g.score}/${g.total} (صح ${g.correct} • خطأ ${g.wrong} • متروك ${g.blank})`;
+
+      const banner = document.getElementById('liveGradeBanner');
+      banner.style.display = 'block';
+      banner.textContent = `✅ نتيجة المسح المباشر: ${g.score} / ${g.total} — صحيحة: ${g.correct} | خاطئة: ${g.wrong} | متروك: ${g.blank} (ارصد الدرجة يدوياً على الورقة)`;
+
+      if (document.getElementById('autoSaveScan').checked) {
+        const rawCode = document.getElementById('stCode').value.trim();
+        const code = rawCode || ('SCAN-' + (ex.results.length + 1));
+        const name = document.getElementById('stName').value.trim() || 'ورقة ممسوحة';
+        ex.results.unshift({ code, name, score: `${g.score}/${g.total}`, correct: g.correct, wrong: g.wrong, blank: g.blank });
+        saveData();
+        renderResults();
+      }
+    }
+
+    function previewGrade() {
+      const ex = getExam();
+      const raw = document.getElementById('stAns').value.trim();
+      const ans = [];
+      for (const ch of raw) {
+        if (ch === '-' || ch === ' ') ans.push('');
+        else if (AR_MAP[ch]) ans.push(AR_MAP[ch]);
+      }
+      let correct = 0, wrong = 0, blank = 0, score = 0;
+      const total = totalPossible(ex);
+      for (let i = 0; i < ex.qCount; i++) {
+        const a = ans[i] || '';
+        const pt = parseFloat(ex.points[i]) || ex.defaultPoints || 1;
+        if (!a) blank++;
+        else if (a === ex.key[i]) { correct++; score += pt; }
+        else wrong++;
+      }
+      score = Math.round(score * 100) / 100;
+      document.getElementById('stScore').textContent = `${score}/${total}`;
+      document.getElementById('stCorrect').textContent = correct;
+      document.getElementById('stWrong').textContent = wrong;
+      document.getElementById('stBlank').textContent = blank;
+      return { total, score, correct, wrong, blank };
+    }
+
+    function saveStudent() {
+      const ex = getExam();
+      const code = document.getElementById('stCode').value.trim();
+      const name = document.getElementById('stName').value.trim() || 'بدون اسم';
+      const alertBox = document.getElementById('missingCodeAlert');
+      if (!code || code === '0') {
+        alertBox.style.display = 'block';
+        document.getElementById('stCode').focus();
+        return;
+      }
+      alertBox.style.display = 'none';
+      const g = previewGrade();
+      ex.results.unshift({ code, name, score: `${g.score}/${g.total}`, correct: g.correct, wrong: g.wrong, blank: g.blank });
+      saveData();
+      renderResults();
+      document.getElementById('stName').value = '';
+      document.getElementById('stCode').value = '';
+      document.getElementById('stAns').value = '';
+      previewGrade();
+    }
+
+    function renderResults() {
+      const ex = getExam();
+      document.getElementById('resCount').textContent = ex.results.length;
+      const tb = document.getElementById('resBody');
+      tb.innerHTML = ex.results.map(r => `<tr><td>${r.code}</td><td>${r.name}</td><td><strong>${r.score}</strong></td><td>${r.correct}</td><td>${r.wrong}</td><td>${r.blank}</td></tr>`).join('');
+    }
+
+    function exportCSV() {
+      const ex = getExam();
+      let csv = '\uFEFFالكود,الاسم,الدرجة,صحيحة,خاطئة,بدون إجابة\n';
+      for (const r of ex.results) {
+        csv += `"${r.code}","${r.name}","${r.score}",${r.correct},${r.wrong},${r.blank}\n`;
+      }
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      a.download = 'aurelia-results.csv';
+      a.click();
+    }
+
+    function renderAll() {
+      renderExamBar();
+      renderSheet(false);
+      renderKeyGrid();
+      previewGrade();
+      renderResults();
+    }
+
+    syncInputsFromExam();
+    renderAll();
+  </script>
+</body>
+</html>
